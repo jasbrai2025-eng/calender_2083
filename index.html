@@ -1,0 +1,1861 @@
+<!DOCTYPE html>
+<html lang="ne" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>सुनवर्षी शैक्षिक क्यालेण्डर २०८३ - Sunawarshi Municipality</title>
+  
+  <meta name="theme-color" content="#8f1b23">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="सुनवर्षी क्यालेण्डर">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="description" content="सुनवर्षी नगरपालिका नगर शिक्षा, युवा तथा खेलकुद शाखा - शैक्षिक क्यालेण्डर तथा वार्षिक पाठ्यक्रम २०८३">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png">
+
+  <!-- External Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@300;400;500;600;700;800&family=Noto+Sans+Devanagari:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#8f1b23',
+              dark: '#5e1017',
+              light: '#fdf2f2',
+              glow: 'rgba(143, 27, 35, 0.25)'
+            },
+            gold: {
+              DEFAULT: '#c99a3c',
+              light: '#fff8eb',
+              hover: '#b0842e'
+            }
+          },
+          fontFamily: {
+            sans: ['Mukta', 'Noto Sans Devanagari', 'Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --primary: #8f1b23;
+      --primary-dark: #5e1017;
+      --primary-light: #fdf2f2;
+      --gold: #c99a3c;
+      --gold-light: #fff8eb;
+      --cream-bg: #faf8f5;
+      --card-bg: #ffffff;
+      --text-main: #211c1d;
+      --text-muted: #615759;
+      --border-color: #e8e2d8;
+      --sat-red: #dc2626;
+      --holiday-bg: #fef2f2;
+      --holiday-text: #991b1b;
+      --activity-bg: #ecfdf5;
+      --activity-line: #059669;
+      --activity-text: #065f46;
+      --exam-bg: #fffbeb;
+      --exam-line: #d97706;
+      --exam-text: #92400e;
+      --syllabus-bg: #f0f4ff;
+      --syllabus-border: #3b82f6;
+      --syllabus-text: #1e40af;
+      --civic-bg: #faf5ff;
+      --civic-text: #6b21a8;
+    }
+
+    body.dark-mode {
+      --primary: #f87171;
+      --primary-dark: #180809;
+      --primary-light: #2b0d10;
+      --gold: #f59e0b;
+      --gold-light: #2a1f0a;
+      --cream-bg: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --border-color: #334155;
+      --sat-red: #ef4444;
+      --holiday-bg: #451216;
+      --holiday-text: #fca5a5;
+      --activity-bg: #064e3b;
+      --activity-line: #10b981;
+      --activity-text: #a7f3d0;
+      --exam-bg: #451a03;
+      --exam-line: #f59e0b;
+      --exam-text: #fde68a;
+      --syllabus-bg: #1e1b4b;
+      --syllabus-border: #6366f1;
+      --syllabus-text: #c7d2fe;
+      --civic-bg: #3b0764;
+      --civic-text: #e9d5ff;
+    }
+
+    body {
+      background-color: var(--cream-bg);
+      color: var(--text-main);
+      font-family: 'Mukta', 'Noto Sans Devanagari', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .glass-header {
+      background: rgba(143, 27, 35, 0.96);
+      backdrop-filter: blur(12px);
+    }
+    body.dark-mode .glass-header {
+      background: rgba(30, 41, 59, 0.96);
+    }
+
+    .calendar-grid-cell {
+      min-height: 108px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @media(max-width: 640px) {
+      .calendar-grid-cell { min-height: 78px; }
+    }
+
+    .calendar-grid-cell:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      z-index: 10;
+    }
+
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: rgba(143, 27, 35, 0.3);
+      border-radius: 99px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+
+    @media print {
+      header, nav, .no-print, .action-btn-group, .filter-pills, button { display: none !important; }
+      body { background: white !important; color: black !important; }
+      .calendar-grid-cell { min-height: 75px !important; border-color: #cbd5e1 !important; }
+      .bg-card { background: white !important; }
+    }
+  </style>
+</head>
+
+<body class="pb-28 select-none">
+
+  <!-- Header Section -->
+  <header class="glass-header text-white sticky top-0 z-50 shadow-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap justify-between items-center gap-3">
+      <div class="flex items-center space-x-3">
+        <div class="w-11 h-11 bg-gradient-to-tr from-amber-500 to-amber-300 rounded-2xl flex items-center justify-center shadow-lg text-brand-dark font-black text-xl border-2 border-white/40 shrink-0 transform rotate-3">
+          ने
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg md:text-xl font-extrabold tracking-tight flex items-center gap-2">
+            सुनवर्षी नगरपालिका 
+            <span class="text-[10px] sm:text-xs bg-amber-400 text-brand-dark px-2.5 py-0.5 rounded-full font-black shadow-sm uppercase tracking-wider">
+              शिक्षा शाखा २०८३
+            </span>
+          </h1>
+          <p class="text-xs text-amber-100/90 font-medium flex items-center gap-1">
+            <i class="fa-solid fa-location-dot text-amber-300 text-[10px]"></i> नगर शिक्षा, युवा तथा खेलकुद शाखा, मोरङ
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="toggleEditMode()" id="editModeBtn" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 transition text-amber-300 text-xs font-bold border border-white/20 flex items-center gap-1.5" title="सम्पादन मोड टगल">
+          <i class="fa-solid fa-pen-to-square"></i> <span id="editModeLabel" class="hidden sm:inline">सम्पादन मोड: बन्द</span>
+        </button>
+        <button onclick="toggleAudioCue()" id="soundToggleBtn" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition text-amber-300 shadow-inner" title="ध्वनि टगल">
+          <i id="soundIcon" class="fa-solid fa-volume-high text-base"></i>
+        </button>
+        <button onclick="toggleDarkMode()" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition text-amber-300 shadow-inner" title="थिम मोड">
+          <i id="darkModeIcon" class="fa-solid fa-moon text-base"></i>
+        </button>
+        <button onclick="openSearchModal()" class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-brand-dark font-bold text-xs sm:text-sm transition shadow-md flex items-center gap-1.5 active:scale-95">
+          <i class="fa-solid fa-magnifying-glass"></i> <span class="hidden sm:inline">खोज्नुहोस्</span>
+        </button>
+        <button onclick="openBackupModal()" class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 transition text-amber-300 shadow-inner" title="डेटा ब्याकअप र रिस्टोर">
+          <i class="fa-solid fa-database text-base"></i>
+        </button>
+        <button onclick="triggerAppInstall()" id="installAppBtn" class="hidden px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-xs sm:text-sm transition shadow-md items-center gap-1.5 active:scale-95" title="एप इन्स्टल गर्नुहोस्">
+          <i class="fa-solid fa-download"></i> <span class="hidden sm:inline">इन्स्टल गर्नुहोस्</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 mt-5">
+
+    <!-- Month Navigation Bar -->
+    <div class="bg-[var(--card-bg)] rounded-3xl p-4 shadow-md border border-[var(--border-color)] mb-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        
+        <!-- Month Navigation Controls -->
+        <div class="flex items-center gap-2">
+          <button onclick="changeMonth(-1)" class="w-10 h-10 rounded-2xl bg-[var(--primary)] text-white flex items-center justify-center hover:opacity-90 active:scale-95 shadow transition" title="अघिल्लो महिना">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          
+          <div class="text-center min-w-[170px]">
+            <select id="monthSelect" onchange="jumpToSelectedMonth(this.value)" class="text-lg font-black text-[var(--primary)] bg-transparent border-none outline-none cursor-pointer text-center tracking-tight">
+              <!-- Dynamic Month Options -->
+            </select>
+            <p id="currentEngMonth" class="text-xs text-[var(--text-muted)] font-medium">July / August 2026</p>
+          </div>
+
+          <button onclick="changeMonth(1)" class="w-10 h-10 rounded-2xl bg-[var(--primary)] text-white flex items-center justify-center hover:opacity-90 active:scale-95 shadow transition" title="पछिल्लो महिना">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+
+        <!-- Action Quick Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="jumpToToday()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5 active:scale-95">
+            <i class="fa-solid fa-calendar-day"></i> आज
+          </button>
+          <button onclick="scrollToSyllabus()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5 active:scale-95">
+            <i class="fa-solid fa-book"></i> पाठ्यक्रम योजना
+          </button>
+          <button onclick="openNoticesModal()" class="px-3.5 py-2 bg-amber-600 hover:bg-amber-700 text-white rounded-xl text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5 active:scale-95">
+            <i class="fa-solid fa-list-check"></i> परीक्षा निर्देशिका
+          </button>
+          <button onclick="window.print()" class="px-3 py-2 bg-slate-700 hover:bg-slate-800 text-white rounded-xl text-xs sm:text-sm font-bold shadow transition flex items-center gap-1 no-print active:scale-95" title="क्यालेण्डर प्रिन्ट गर्नुहोस्">
+            <i class="fa-solid fa-print"></i>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Quick Month Tabs Bar -->
+      <div class="grid grid-cols-6 sm:grid-cols-12 gap-1.5 pt-2 border-t border-[var(--border-color)]" id="monthQuickTabs">
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto pb-1 pt-2 border-t border-[var(--border-color)] text-xs font-bold filter-pills custom-scrollbar">
+        <span class="text-[var(--text-muted)] shrink-0 mr-1"><i class="fa-solid fa-filter"></i> फिल्टर:</span>
+        <button onclick="setFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-xl border border-transparent bg-[var(--primary)] text-white shrink-0 transition shadow-sm">सबै</button>
+        <button onclick="setFilter('holiday')" id="filter-holiday" class="px-3 py-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] text-red-600 dark:text-red-400 shrink-0 transition hover:bg-red-50 dark:hover:bg-red-950/40">बिदाहरू</button>
+        <button onclick="setFilter('activity')" id="filter-activity" class="px-3 py-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] text-emerald-600 dark:text-emerald-400 shrink-0 transition hover:bg-emerald-50 dark:hover:bg-emerald-950/40">गतिविधिहरू</button>
+        <button onclick="setFilter('exam')" id="filter-exam" class="px-3 py-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] text-amber-600 dark:text-amber-400 shrink-0 transition hover:bg-amber-50 dark:hover:bg-amber-950/40">परीक्षा</button>
+        <button onclick="setFilter('civic')" id="filter-civic" class="px-3 py-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] text-purple-600 dark:text-purple-400 shrink-0 transition hover:bg-purple-50 dark:hover:bg-purple-950/40">नागरिक कर्तव्य</button>
+        <button onclick="setFilter('my-notes')" id="filter-my-notes" class="px-3 py-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] text-slate-700 dark:text-slate-300 shrink-0 transition hover:bg-slate-100 dark:hover:bg-slate-800">मेरो टिपोट</button>
+      </div>
+    </div>
+
+    <!-- Calendar Days Grid -->
+    <div class="bg-[var(--card-bg)] rounded-3xl shadow-xl border border-[var(--border-color)] overflow-hidden mb-6">
+      <!-- Weekday Headers -->
+      <div class="grid grid-cols-7 bg-[var(--primary)] text-white text-center font-black py-3 text-xs sm:text-sm tracking-wide border-b border-[var(--border-color)] shadow-sm">
+        <div class="text-red-200">आइत (Sun)</div>
+        <div>सोम (Mon)</div>
+        <div>मङ्गल (Tue)</div>
+        <div>बुध (Wed)</div>
+        <div>बिहि (Thu)</div>
+        <div>शुक्र (Fri)</div>
+        <div class="text-amber-300">शनि (Sat)</div>
+      </div>
+
+      <!-- Dynamic Days Container -->
+      <div id="calendarDaysGrid" class="grid grid-cols-7 gap-px bg-[var(--border-color)]">
+        <!-- Cells generated by JS -->
+      </div>
+    </div>
+
+    <!-- Monthly Holidays Card -->
+    <div class="bg-[var(--card-bg)] rounded-3xl shadow-md border border-[var(--border-color)] overflow-hidden mb-5">
+      <div class="bg-[var(--holiday-bg)] px-5 py-3.5 border-b border-[var(--border-color)] flex justify-between items-center">
+        <h3 class="font-extrabold text-[var(--holiday-text)] text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-solid fa-umbrella-beach"></i> <span id="holidaySectionTitle">यस महिनाका सार्वजनिक तथा स्थानीय बिदाहरू</span>
+        </h3>
+        <button onclick="addNewItem('holiday')" class="edit-only hidden px-2.5 py-1 bg-red-600 text-white text-xs font-bold rounded-lg shadow">
+          + बिदा थप्नुहोस्
+        </button>
+      </div>
+      <div id="holidayList" class="p-4 space-y-2">
+        <!-- JS rendered -->
+      </div>
+    </div>
+
+    <!-- Monthly Activities Card -->
+    <div class="bg-[var(--card-bg)] rounded-3xl shadow-md border border-[var(--border-color)] overflow-hidden mb-5">
+      <div class="bg-[var(--activity-bg)] px-5 py-3.5 border-b border-[var(--border-color)] flex justify-between items-center">
+        <h3 class="font-extrabold text-[var(--activity-text)] text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-solid fa-person-running"></i> <span id="activitySectionTitle">यस महिनाका शैक्षणिक तथा अतिरिक्त गतिविधिहरू</span>
+        </h3>
+        <button onclick="addNewItem('activity')" class="edit-only hidden px-2.5 py-1 bg-emerald-600 text-white text-xs font-bold rounded-lg shadow">
+          + गतिविधि थप्नुहोस्
+        </button>
+      </div>
+      <div id="activityList" class="p-4 space-y-2">
+        <!-- JS rendered -->
+      </div>
+    </div>
+
+    <!-- Civic Duties & Important Municipality Tasks Card -->
+    <div class="bg-[var(--card-bg)] rounded-3xl shadow-md border border-[var(--border-color)] overflow-hidden mb-5">
+      <div class="bg-[var(--civic-bg)] px-5 py-3.5 border-b border-[var(--border-color)] flex justify-between items-center">
+        <h3 class="font-extrabold text-[var(--civic-text)] text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-solid fa-handshake-angle"></i> <span id="civicSectionTitle">महत्त्वपूर्ण नागरिक कर्तव्य, कर संकलन तथा सामाजिक उत्तरदायित्व</span>
+        </h3>
+        <button onclick="addNewItem('civic')" class="edit-only hidden px-2.5 py-1 bg-purple-600 text-white text-xs font-bold rounded-lg shadow">
+          + कर्तव्य थप्नुहोस्
+        </button>
+      </div>
+      <div id="civicList" class="p-4 space-y-2">
+        <!-- JS rendered -->
+      </div>
+    </div>
+
+    <!-- Exam Timetable Card -->
+    <div id="examSection" class="bg-[var(--card-bg)] rounded-3xl shadow-md border border-[var(--border-color)] overflow-hidden mb-5 hidden">
+      <div class="bg-[var(--exam-bg)] px-5 py-3.5 border-b border-[var(--border-color)] flex justify-between items-center">
+        <h3 class="font-extrabold text-[var(--exam-text)] text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-solid fa-file-pen"></i> <span id="examSectionTitle">परीक्षा तालिका (Exam Routine)</span>
+        </h3>
+        <button onclick="addNewExamRow()" class="edit-only hidden px-2.5 py-1 bg-amber-600 text-white text-xs font-bold rounded-lg shadow">
+          + विषय थप्नुहोस्
+        </button>
+      </div>
+      <div id="examBody" class="p-4 overflow-x-auto">
+        <!-- JS rendered routine table -->
+      </div>
+    </div>
+
+    <!-- Monthly Syllabus Card (वार्षिक शैक्षिक योजना) -->
+    <div id="syllabusSection" class="bg-[var(--card-bg)] rounded-3xl shadow-md border border-blue-200 dark:border-blue-900 overflow-hidden mb-6 scroll-mt-20">
+      <div class="bg-[var(--syllabus-bg)] px-5 py-4 border-b border-blue-200 dark:border-blue-900 flex flex-wrap justify-between items-center gap-2">
+        <div>
+          <h3 class="font-extrabold text-[var(--syllabus-text)] text-base sm:text-lg flex items-center gap-2">
+            <i class="fa-solid fa-book-bookmark"></i> <span id="syllabusSectionTitle">यस महिनाभित्र अध्यापन गराई सक्नुपर्ने पाठ्यक्रम (वार्षिक शैक्षिक योजना)</span>
+          </h3>
+          <p class="text-xs text-[var(--text-muted)] mt-0.5">सुनवर्षी नगर शिक्षा समितिद्वारा स्वीकृत पाठ्यक्रम पाठ्यभार ढाँचा (कक्षा ४ देखि १० सम्म)</p>
+        </div>
+
+        <!-- Grade Selection Tabs -->
+        <div id="gradeTabs" class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+          <!-- Grade buttons rendered dynamically -->
+        </div>
+      </div>
+
+      <div id="syllabusBody" class="p-4 overflow-x-auto">
+        <!-- JS rendered Syllabus table -->
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Day Detail Modal -->
+  <div id="dayModal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[var(--card-bg)] w-full max-w-lg rounded-3xl p-6 shadow-2xl border border-[var(--border-color)] relative animate-fade-in max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <button onclick="closeDayModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-[var(--border-color)] flex items-center justify-center text-[var(--text-main)] hover:bg-red-500 hover:text-white transition shadow-sm">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div id="modalContent">
+        <!-- Dynamic Day Detail Content -->
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-[var(--border-color)]">
+        <h4 class="font-bold text-sm text-[var(--primary)] flex items-center gap-2 mb-2">
+          <i class="fa-solid fa-pen-to-square"></i> यस दिनको लागि व्यक्तिगत टिपोट / सम्झौता
+        </h4>
+        <textarea id="userNoteInput" rows="3" placeholder="यहाँ आफ्नो टिपोट लेख्नुहोस् (उदा: गणित गृहकार्य जाँच, प्र.अ. बैठक...)" class="w-full p-3 rounded-xl border border-[var(--border-color)] bg-[var(--cream-bg)] text-xs sm:text-sm text-[var(--text-main)] outline-none focus:border-[var(--primary)] transition resize-none"></textarea>
+        
+        <div class="flex justify-between items-center mt-2">
+          <button onclick="clearDayUserNote()" class="px-3 py-1.5 text-xs text-red-500 hover:underline font-semibold flex items-center gap-1">
+            <i class="fa-solid fa-trash-can"></i> हटाउनुहोस्
+          </button>
+          <button onclick="saveDayUserNote()" class="px-4 py-2 bg-[var(--primary)] hover:opacity-90 text-white font-bold text-xs rounded-xl shadow transition flex items-center gap-1.5 active:scale-95">
+            <i class="fa-solid fa-floppy-disk"></i> टिपोट सेभ गर्नुहोस्
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exam Notices Modal -->
+  <div id="noticesModal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[var(--card-bg)] w-full max-w-3xl rounded-3xl p-6 shadow-2xl border border-[var(--border-color)] relative max-h-[85vh] flex flex-col">
+      <div class="flex justify-between items-center mb-4 pb-3 border-b border-[var(--border-color)]">
+        <h3 class="text-base sm:text-lg font-black text-[var(--primary)] flex items-center gap-2">
+          <i class="fa-solid fa-graduation-cap"></i> सुनवर्षी नगर शिक्षा समिति - परीक्षा तथा मूल्याङ्कन निर्देशिका २०८३
+        </h3>
+        <button onclick="closeNoticesModal()" class="w-8 h-8 rounded-full bg-[var(--border-color)] flex items-center justify-center text-[var(--text-main)] hover:bg-red-500 hover:text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="overflow-y-auto space-y-4 pr-2 text-xs sm:text-sm leading-relaxed custom-scrollbar">
+        <div class="p-4 bg-[var(--syllabus-bg)] border-l-4 border-indigo-500 rounded-2xl shadow-sm">
+          <h4 class="font-extrabold text-indigo-900 dark:text-indigo-300 text-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-calendar-check"></i> १. भर्ना अभियान तथा शैक्षिक सत्र सुरुवात
+          </h4>
+          <p class="text-[var(--text-muted)] mt-1.5">
+            वैशाख १ गतेदेखि १५ गतेसम्म नगरव्यापी भर्ना अभियान सञ्चालन हुनेछ। वैशाख १५ गतेबाट नियमित पठनपाठन सुचारu हुनेछ।
+          </p>
+        </div>
+
+        <div class="p-4 bg-[var(--exam-bg)] border-l-4 border-amber-500 rounded-2xl shadow-sm">
+          <h4 class="font-extrabold text-amber-800 dark:text-amber-300 text-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-file-pen"></i> २. एकीकृत परीक्षा सञ्चालन कार्यतालिका
+          </h4>
+          <div class="mt-2 overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-amber-300 dark:border-amber-700 text-amber-900 dark:text-amber-200">
+                  <th class="py-1.5 font-bold">परीक्षाको किसिम</th>
+                  <th class="py-1.5 font-bold">सञ्चालन मिति</th>
+                  <th class="py-1.5 font-bold">नतिजा प्रकाशन</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-amber-200/50 dark:divide-amber-800/40 text-[var(--text-muted)]">
+                <tr><td class="py-1.5 font-semibold">प्रथम त्रैमासिक परीक्षा</td><td>असार १२ गते देखि सञ्चालन</td><td>असार अन्तिम साता</td></tr>
+                <tr><td class="py-1.5 font-semibold">अर्धवार्षिक परीक्षा</td><td>पुष २२ - २९ गते सम्म</td><td>माघ ५ गते</td></tr>
+                <tr><td class="py-1.5 font-semibold">वार्षिक परीक्षा (कक्षा १-९)</td><td>चैत १५ - २५ गते सम्म</td><td>चैत ३० गते</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="p-4 bg-[var(--activity-bg)] border-l-4 border-emerald-500 rounded-2xl shadow-sm">
+          <h4 class="font-extrabold text-emerald-800 dark:text-emerald-300 text-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-futbol"></i> ३. नगरस्तरीय खेलकुद तथा अतिरिक्त क्रियाकलाप (ECA)
+          </h4>
+          <p class="text-[var(--text-muted)] mt-1.5">
+            प्रत्येक महिनाको अन्तिम शुक्रबार सिर्जनात्मक गतिविधि, हाजिरी जवाफ, वक्तृत्वकला र मंसिर/पुष महिनामा नगरस्तरीय राष्ट्रपति रनिङ सिल्ड प्रतियोगिता सञ्चालन हुनेछ।
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Modal -->
+  <div id="searchModal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[var(--card-bg)] w-full max-w-lg rounded-3xl p-6 shadow-2xl border border-[var(--border-color)] relative flex flex-col animate-fade-in">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-extrabold text-[var(--primary)] text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-solid fa-magnifying-glass"></i> क्यालेण्डर, पाठ्यक्रम तथा टिपोट खोज्नुहोस्
+        </h3>
+        <button onclick="closeSearchModal()" class="w-8 h-8 rounded-full bg-[var(--border-color)] flex items-center justify-center hover:bg-red-500 hover:text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="जस्तै: परीक्षा, दसैँ, कर, नागरिक, टिपोट..." class="w-full px-4 py-3 rounded-2xl border border-[var(--border-color)] bg-[var(--cream-bg)] text-[var(--text-main)] outline-none focus:border-[var(--primary)] text-xs sm:text-sm shadow-inner">
+      
+      <div id="searchResults" class="mt-4 max-h-64 overflow-y-auto space-y-2 pr-1 custom-scrollbar">
+        <p class="text-xs text-[var(--text-muted)] text-center py-6">खोज्नका लागि कुनै शब्द टाइप गर्नुहोस्...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backup & Restore Modal -->
+  <div id="backupModal" class="fixed inset-0 bg-black/60 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-[var(--card-bg)] w-full max-w-md rounded-3xl p-6 shadow-2xl border border-[var(--border-color)] relative flex flex-col animate-fade-in">
+      <div class="flex justify-between items-center mb-4 pb-2 border-b border-[var(--border-color)]">
+        <h3 class="font-extrabold text-[var(--primary)] text-sm sm:text-base flex items-center gap-2">
+          <i class="fa-solid fa-database"></i> डाटा ब्याकअप र रिस्टोर
+        </h3>
+        <button onclick="closeBackupModal()" class="w-8 h-8 rounded-full bg-[var(--border-color)] flex items-center justify-center hover:bg-red-500 hover:text-white transition">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-[var(--text-muted)] leading-relaxed mb-4">
+        तपाईंले सम्पादन गर्नुभएका क्यालेण्डरका सूचना, पाठ्यक्रम योजना र टिपोटहरू JSON फाइलमा सुरक्षित (Export) गर्न वा पुनः ल्याउन (Import) सक्नुहुन्छ।
+      </p>
+
+      <div class="space-y-3">
+        <button onclick="exportUserData()" class="w-full py-3 bg-[var(--primary)] hover:opacity-90 text-white font-bold rounded-2xl text-xs sm:text-sm shadow transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-download"></i> डाटा ब्याकअप डाउनलोड (Export)
+        </button>
+
+        <label class="w-full py-3 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-2xl text-xs sm:text-sm shadow transition flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-upload"></i> फाइलबाट रिस्टोर (Import)
+          <input type="file" id="importFileInput" accept=".json" onchange="importUserData(event)" class="hidden">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="fixed top-5 right-5 z-50 transform translate-y-[-100px] opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border border-white/20 text-xs sm:text-sm font-bold">
+      <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400 text-lg"></i>
+      <span id="toastMessage">सफलतापूर्वक सेभ भयो!</span>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation Menu -->
+  <nav class="fixed bottom-0 left-0 right-0 glass-header border-t border-white/10 py-2.5 px-4 z-40 shadow-2xl no-print">
+    <div class="max-w-md mx-auto flex justify-around items-center text-white">
+      <button onclick="jumpToToday()" class="flex flex-col items-center hover:text-amber-300 transition text-[11px] font-semibold active:scale-95">
+        <i class="fa-solid fa-house text-lg mb-0.5 text-amber-300"></i> आज
+      </button>
+      <button onclick="scrollToSyllabus()" class="flex flex-col items-center hover:text-amber-300 transition text-[11px] font-semibold active:scale-95">
+        <i class="fa-solid fa-book-bookmark text-lg mb-0.5"></i> पाठ्यक्रम
+      </button>
+      <button onclick="openNoticesModal()" class="flex flex-col items-center hover:text-amber-300 transition text-[11px] font-semibold active:scale-95">
+        <i class="fa-solid fa-graduation-cap text-lg mb-0.5"></i> निर्देशिका
+      </button>
+      <button onclick="toggleDarkMode()" class="flex flex-col items-center hover:text-amber-300 transition text-[11px] font-semibold active:scale-95">
+        <i class="fa-solid fa-circle-half-stroke text-lg mb-0.5"></i> थिम
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    /* Full Sunawarshi Municipality BS 2083 Calendar Dataset with Civic Duties */
+    let nepaliMonths = [
+      {
+        id: 0,
+        name: "बैशाख",
+        eng: "April / May 2026",
+        days: 31,
+        startDay: 2, // Tue
+        holidays: [
+          { d: 1, title: "नयाँ बर्ष २०८३ (नव वर्ष प्रवेशोत्सव)" },
+          { d: 2, title: "सिरुवा पर्व", color: "red" },
+          { d: 3, title: "सिरुवा पर्व (स्थानीय बिदा)", color: "green" },
+          { d: 18, title: "अन्तर्राष्ट्रिय श्रमिक दिवस / बुद्ध जयन्ती" }
+        ],
+        activities: [
+          { d: "१५ देखि २०", title: "पाठ्यपुस्तक वितरण अभियान" },
+          { d: "१५ देखि २०", title: "नगरव्यापी विद्यार्थी भर्ना अभियान" },
+          { d: "३०", title: "छात्रवृत्ति वितरण (अन्तिम मिति)" },
+          { d: "३१", title: "छात्रवृत्तिको भरपाई शिक्षा शाखामा पेश गर्ने" }
+        ],
+        civic: [
+          { d: "१०", title: "नगरपालिका सम्पत्ति कर तथा व्यवसाय कर बुझाउने पहिलो किस्ता आह्वान" },
+          { d: "२०", title: "सार्वजनिक सरसफाइ तथा सामुदायिक वन संरक्षण सचेतना ¥याली" }
+        ],
+        syllabus: {
+          "कक्षा १०": { nep: "एकाइ १, २", eng: "Unit 1, 2", maths: "अध्याय १", sci: "एकाइ १, २", soc: "इकाइ ९ (अध्याय १-६)" },
+          "कक्षा ९": { nep: "एकाइ १, २", eng: "Unit 1, 2", maths: "अध्याय १", sci: "एकाइ १, २", soc: "इकाइ ९ (अध्याय १-५)" },
+          "कक्षा ८": { nep: "एकाइ १, २", eng: "Unit 1, 2", maths: "इकाइ १, २", sci: "एकाइ १", soc: "इकाइ १ अध्याय १-६" },
+          "कक्षा ७": { nep: "एकाइ १, २", eng: "Unit 1, 2", maths: "इकाइ १, २", sci: "एकाइ १", soc: "इकाइ १ अध्याय १-६" },
+          "कक्षा ६": { nep: "एकाइ १, २", eng: "Unit 1, 2", maths: "इकाइ १, २", sci: "एकाइ १", soc: "इकाइ १ अध्याय १-५" },
+          "कक्षा ५": { nep: "एकाइ १, २", eng: "Unit 1, 2", maths: "अध्याय १.१, १.२", sci: "एकाइ १.१, १.२, १.३", soc: "एकाइ १.१, १.२, १.३" },
+          "कक्षा ४": { nep: "एकाइ १, २", eng: "Unit 1, 2", maths: "अध्याय १.१, १.२", sci: "एकाइ १.1, १.2, १.३", soc: "एकाइ १.१, १.2, १.३" }
+        }
+      },
+      {
+        id: 1,
+        name: "जेठ",
+        eng: "May / June 2026",
+        days: 31,
+        startDay: 5, // Fri
+        holidays: [
+          { d: 15, title: "गणतन्त्र दिवस" }
+        ],
+        activities: [
+          { d: "आवश्यकता अनुसार", title: "नगरस्तरीय प्र.अ. बैठक" },
+          { d: "८ देखि १४", title: "कक्षा ११ को परीक्षा सञ्चालन" },
+          { d: "२५ भित्र", title: "चौथो त्रैमासिक माग फारम पेश" },
+          { d: "२९", title: "मासिक शिक्षक कर्मचारी बैठक" }
+        ],
+        civic: [
+          { d: "५", title: "नगरवासीका लागि स्वास्थ्य बीमा नवीकरण तथा दर्ता अभियान" },
+          { d: "२२", title: "खानेपानी मुहान तथा सार्वजनिक कुवा सरसफाइ अभियान" }
+        ],
+        syllabus: {
+          "कक्षा १०": { nep: "इकाइ ३, ४", eng: "Unit 3, 4", maths: "अध्याय २, ६, १०", sci: "इकाइ ३, ७, ८", soc: "इकाइ ५ (अध्याय १-७)" },
+          "कक्षा ९": { nep: "एकाइ ३, ४", eng: "Unit 3, 4", maths: "अध्याय २, ३, ८", sci: "इकाइ ३, ७, ८", soc: "इकाइ ५ अध्याय १-७" },
+          "कक्षा ८": { nep: "इकाइ ३, ४", eng: "Unit 3, 4", maths: "अध्याय ३, १०", sci: "इकाइ ६, ११", soc: "इकाइ ७ अध्याय १-६" },
+          "कक्षा ७": { nep: "इकाइ ३, ४", eng: "Unit 3, 4", maths: "अध्याय ३, १०", sci: "इकाइ ६, ११", soc: "इकाइ ७ अध्याय १-६" },
+          "कक्षा ६": { nep: "इकाइ ३, ४", eng: "Unit 3, 4", maths: "अध्याय ३, १०", sci: "इकाइ ६, ११", soc: "इकाइ ७ अध्याय १-७" },
+          "कक्षा ५": { nep: "एकाइ ३, ४", eng: "Unit 3, 4", maths: "अध्याय ३.१, ३.२", sci: "इकाइ ३.१, ३.२", soc: "इकाइ ४.१, ४.२, ४.३" },
+          "कक्षा ४": { nep: "एकाइ ३, ४", eng: "Unit 3, 4", maths: "अध्याय २.१, ३.२", sci: "इकाइ ५.१, ५.2, ५.३", soc: "इकाइ १.४, ४.१, ४.२, ४.३" }
+        }
+      },
+      {
+        id: 2,
+        name: "असार",
+        eng: "June / July 2026",
+        days: 32,
+        startDay: 1, // Mon
+        holidays: [
+          { d: 22, title: "बर्षे बिदा", color: "blue" },
+          { d: 23, title: "बर्षे बिदा", color: "blue" },
+          { d: 24, title: "बर्षे बिदा", color: "blue" },
+          { d: 25, title: "बर्षे बिदा", color: "blue" },
+          { d: 26, title: "बर्षे बिदा", color: "blue" },
+          { d: 27, title: "बर्षे बिदा", color: "blue" },
+          { d: 29, title: "बर्षे बिदा", color: "blue" },
+          { d: 30, title: "बर्षे बिदा", color: "blue" },
+          { d: 31, title: "बर्षे बिदा", color: "blue" },
+          { d: 32, title: "बर्षे बिदा (अन्तिम दिन)", color: "blue" }
+        ],
+        activities: [
+          { d: "आवश्यकता अनुसार", title: "नगरस्तरीय प्र.अ. बैठक" },
+          { d: "१२ देखि १९", title: "प्रथम त्रैमासिक परीक्षा सञ्चालन" },
+          { d: "बर्षे बिदा हुनु अगावै", title: "कक्षा ११ को नतिजा प्रकाशन" },
+          { d: "२९", title: "मासिक शिक्षक कर्मचारी बैठक" },
+          { d: "२१ देखि", title: "बर्षे बिदा सुरु" }
+        ],
+        civic: [
+          { d: "१५", title: "धान रोपाईँ कार्यक्रम तथा कृषि उत्पादन वृद्धि जनचेतना" },
+          { d: "२८", title: "नगरपालिकाको वार्षिक नगर सभा (Policy & Budget Presentation) मा सहभागिता" }
+        ],
+        examRoutine: [
+          { date: "असार १२", subject: "नेपाली", classes: "कक्षा ४-१०", time: "१०:०० - १:००" },
+          { date: "असार १३", subject: "अंग्रेजी (English)", classes: "कक्षा ४-१०", time: "१०:०० - १:००" },
+          { date: "असार १४", subject: "गणित (Mathematics)", classes: "कक्षा ४-१०", time: "१०:०० - १:००" },
+          { date: "असार १५", subject: "विज्ञान तथा प्रविधि", classes: "कक्षा ४-१०", time: "१०:०० - १:००" },
+          { date: "असार १६", subject: "सामाजिक अध्ययन", classes: "कक्षा ४-१०", time: "१०:०० - १:००" }
+        ],
+        syllabus: {
+          "कक्षा १०": { nep: "एकाइ ५", eng: "Unit 5", maths: "अध्याय ३", sci: "एकाइ १४", soc: "एकाइ ५ (अध्याय ८–१०)" },
+          "कक्षा ९": { nep: "एकाइ ५", eng: "Unit 5", maths: "अध्याय १३", sci: "एकाइ १२", soc: "एकाइ ५ (अध्याय ८–१०)" },
+          "कक्षा ८": { nep: "एकाइ ५", eng: "Unit 5", maths: "अध्याय ४, १३", sci: "एकाइ २", soc: "इकाइ ७ (अध्याय ७–१०)" },
+          "कक्षा ७": { nep: "एकाइ ५", eng: "Unit 5", maths: "अध्याय ४, १३", sci: "एकाइ २", soc: "इकाइ ७ (अध्याय ७–१०)" },
+          "कक्षा ६": { nep: "एकाइ ५", eng: "Unit 5", maths: "अध्याय ४, १३", sci: "एकाइ २", soc: "इकाइ ७ (अध्याय ८–११)" },
+          "कक्षा ५": { nep: "एकाइ ५", eng: "Unit 5", maths: "अध्याय २.१", sci: "एकाइ ४.१, ५.१", soc: "इकाइ ७ (अध्याय ३.१, ३.२, ३.३)" },
+          "कक्षा ४": { nep: "एकाइ ५", eng: "Unit 5", maths: "अध्याय २.३", sci: "इकाइ ३.१, ३.2, १.४", soc: "इकाइ ७ (अध्याय ५.1, ५.२, ५.३)" }
+        }
+      },
+      {
+        id: 3,
+        name: "साउन",
+        eng: "July / August 2026",
+        days: 31,
+        startDay: 5, // Fri
+        holidays: [
+          { d: 1, title: "बर्षे बिदा", color: "blue" },
+          { d: 2, title: "बर्षे बिदा", color: "blue" },
+          { d: 4, title: "बर्षे बिदा", color: "blue" },
+          { d: 5, title: "बर्षे बिदा", color: "blue" },
+          { d: 6, title: "बर्षे बिदा", color: "blue" },
+          { d: 7, title: "बर्षे बिदा", color: "blue" },
+          { d: 8, title: "बर्षे बिदा", color: "blue" },
+          { d: 9, title: "बर्षे बिदा", color: "blue" },
+          { d: 11, title: "बर्षे बिदा", color: "blue" },
+          { d: 12, title: "बर्षे बिदा समाप्त", color: "blue" }
+        ],
+        activities: [
+          { d: "आवश्यकता अनुसार", title: "नगरस्तरीय प्र.अ. बैठक" },
+          { d: "१२ सम्म", title: "बर्षे बिदा समाप्त" },
+          { d: "३१ सम्म", title: "IEMIS UPDATE (दोश्रो पटक)" },
+          { d: "२९", title: "मासिक शिक्षक कर्मचारी बैठक" }
+        ],
+        civic: [
+          { d: "७", title: "वृक्षारोपण तथा हरित नगर निर्माण अभियान (सामुदायिक विद्यालय परिसर)" },
+          { d: "१८", title: "बाल विवाह तथा दाइजो प्रथा विरुद्ध नगरव्यापी जनचेतना अभियान" }
+        ],
+        syllabus: {
+          "कक्षा १०": { nep: "एकाइ ५, ६", eng: "Unit 5, 6", maths: "अध्याय ७.११", sci: "एकाइ १४, १५", soc: "इकाइ ७ (अध्याय १, १०)" },
+          "कक्षा ९": { nep: "एकाइ ५, ६", eng: "Unit 5, 6", maths: "अध्याय ४.२०", sci: "एकाइ १५", soc: "इकाइ ७ (अध्याय १-७)" },
+          "कक्षा ८": { nep: "एकाइ ५, ६", eng: "Unit 5, 6", maths: "अध्याय ५, १७", sci: "एकाइ ८", soc: "एकाइ ८ (अध्याय १-६)" },
+          "कक्षा ७": { nep: "एकाइ ५, ६", eng: "Unit 5, 6", maths: "अध्याय ५, १७", sci: "एकाइ ८", soc: "एकाइ ८ (अध्याय १-६)" },
+          "कक्षा ६": { nep: "एकाइ ५, ६", eng: "Unit 5, 6", maths: "अध्याय ५, १७", sci: "एकाइ ८", soc: "एकाइ ८ (अध्याय १-६)" },
+          "कक्षा ५": { nep: "एकाइ ५, ६", eng: "Unit 5, 6", maths: "अध्याय ५.१, ६.१", sci: "एकाइ २.१, ६.१", soc: "एकाइ ६.1, ६.२, ६.३" },
+          "कक्षा ४": { nep: "एकाइ ५, ६", eng: "Unit 5, 6", maths: "अध्याय ६", sci: "एकाइ ८.१, ८.२, ८.३", soc: "एकाइ ७.१, ७.२, ७.३" }
+        }
+      },
+      {
+        id: 4,
+        name: "भदौ",
+        eng: "August / September 2026",
+        days: 31,
+        startDay: 1, // Mon
+        holidays: [
+          { d: 12, title: "रक्षा बन्धन" },
+          { d: 19, title: "श्री कृष्ण जन्माष्टमी" },
+          { d: 20, title: "रथ यात्रा (प्रदेश बिदा)" },
+          { d: 29, title: "हरितालिका तीज" },
+          { d: 30, title: "महिला बिदा" }
+        ],
+        activities: [
+          { d: "आवश्यकता अनुसार", title: "नगरस्तरीय प्र.अ. बैठक" },
+          { d: "३०", title: "मासिक शिक्षक कर्मचारी बैठक" },
+          { d: "३० भित्र", title: "प्रथम त्रैमासिकको नतिजा" }
+        ],
+        civic: [
+          { d: "१", title: "व्यवसाय दर्ता तथा नवीकरण छुट अभियानको अन्तिम सूचना" },
+          { d: "२२", title: "सुनवर्षी नगरस्तरीय साक्षरता कक्षाहरूको अनुगमन तथा मूल्यांकन" }
+        ],
+        syllabus: {
+          "कक्षा १०": { nep: "एकाइ ८, ९, १०", eng: "Unit 8, 9, 10", maths: "अध्याय ४, १५, ८", sci: "एकाइ ४, ५, ९", soc: "इकाइ १(अध्याय १-४), एकाइ ६(अध्याय १-४)" },
+          "कक्षा ९": { nep: "एकाइ ८, ९, १०", eng: "Unit 8, 9, 10", maths: "अध्याय ९, १४", sci: "एकाइ ४, ५, ९", soc: "इकाइ १(अध्याय १-५), एकाइ ६(अध्याय १-४)" },
+          "कक्षा ८": { nep: "एकाइ ८, ९, १०", eng: "Unit 8, 9, 10", maths: "अध्याय ६, ११", sci: "एकाइ ३", soc: "इकाइ ९(अध्याय १-5)" },
+          "कक्षा ७": { nep: "एकाइ ८, ९, १०", eng: "Unit 8, 9, 10", maths: "अध्याय ६, ११", sci: "एकाइ ३", soc: "इकाइ ९ (अध्याय १-५)" },
+          "कक्षा ६": { nep: "एकाइ ८, ९, १०", eng: "Unit 8, 9, 10", maths: "अध्याय ६, ११", sci: "एकाइ ३", soc: "इकाइ ९ (अध्याय १-५)" },
+          "कक्षा ५": { nep: "एकाइ ८, ९, १०", eng: "Unit 8, 9, 10", maths: "अध्याय २.२", sci: "एकाइ ७.१, ७.२", soc: "एकाइ २.१, २.२, २.३" },
+          "कक्षा ४": { nep: "एकाइ ८, ९, १०", eng: "Unit 8, 9, 10", maths: "अध्याय ५.१, ५.२", sci: "एकाइ २.१, २.२, २.३, २.४", soc: "Eकाइ २.1, २.२, २.३" }
+        }
+      },
+      {
+        id: 5,
+        name: "असोज",
+        eng: "September / October 2026",
+        days: 31,
+        startDay: 4, // Thu
+        holidays: [
+          { d: 3, title: "संविधान दिवस" },
+          { d: 6, title: "झाँगड जातको कर्मा पुजा", color: "gray" },
+          { d: 18, title: "जितिया पर्व (महिला कर्मचारीहरुलाई बिदा)", color: "red" },
+          { d: 25, title: "घटस्थापना" },
+          { d: 26, title: "दशैँ बिदा" },
+          { d: 27, title: "दशैँ बिदा" },
+          { d: 28, title: "दशैँ बिदा" },
+          { d: 29, title: "दशैँ बिदा" },
+          { d: 30, title: "दशैँ बिदा" },
+          { d: 31, title: "फुलपाती" }
+        ],
+        activities: [
+          { d: "२", title: "नगरस्तरीय मासिक प्र.अ. बैठक" },
+          { d: "१६", title: "नृत्य तथा गायन" },
+          { d: "२३", title: "खेलकुद प्रतियोगिता" }
+        ],
+        civic: [
+          { d: "३", title: "संविधानका आधारभूत अधिकार तथा नागरिक कर्तव्य विषयक नगर निबन्ध प्रतियोगिता" },
+          { d: "२१", title: "चाडपर्वको समयमा खाद्य गुणस्तर तथा मिसावट विरुद्ध बजार अनुगमन" }
+        ],
+        syllabus: {
+          "कक्षा १०": { nep: "एकाइ १०, ११", eng: "Unit 10, 11", maths: "अध्याय १३.१, १३.२", sci: "एकाइ १०", soc: "एकाइ ६ (अध्याय ५-12)" },
+          "कक्षा ९": { nep: "एकाइ १०, ११", eng: "Unit 10, 11", maths: "अध्याय १०, १९", sci: "एकाइ १०", soc: "एकाइ ६ (अध्याय ५-۱۳)" },
+          "कक्षा ८": { nep: "एकाइ १०, ११", eng: "Unit 10, 11", maths: "अध्याय ७, १८", sci: "एकाइ ९", soc: "एकाइ २ (अध्याय १-९)" },
+          "कक्षा ७": { nep: "एकाइ १०, ११", eng: "Unit 10, 11", maths: "अध्याय ७, १८", sci: "एकाइ ९", soc: "एकाइ २ (अध्याय १-९)" },
+          "कक्षा ६": { nep: "एकाइ १०, ११", eng: "Unit 10, 11", maths: "अध्याय ७, १८", sci: "एकाइ ९", soc: "एकाइ ५(अध्याय १-७)" },
+          "कक्षा ५": { nep: "एकाइ १०, ११", eng: "Unit 10, 11", maths: "अध्याय २.३, ३.३", sci: "एकाइ ८.१, ८.२", soc: "एकाइ ७.१, ७.२, ७.३" },
+          "कक्षा ४": { nep: "एकाइ १०, ११", eng: "Unit 10, 11", maths: "अध्याय ३.२, ३.३", sci: "एकाइ ४.१, ४.२, ४.३", soc: "एकाइ ६.१, ६.२, ६.३" }
+        }
+      },
+      {
+        id: 6,
+        name: "कात्तिक",
+        eng: "October / November 2026",
+        days: 30,
+        startDay: 0, // Sun
+        holidays: [
+          { d: 1, title: "दशैँ पर्व बिदा" },
+          { d: 2, title: "दशैँ पर्व बिदा" },
+          { d: 3, title: "दशैँ पर्व बिदा" },
+          { d: 4, title: "दशैँ पर्व बिदा" },
+          { d: 5, title: "दशैँ पर्व बिदा" },
+          { d: 6, title: "दशैँ पर्व बिदा" },
+          { d: 7, title: "दशैँ पर्व बिदा" },
+          { d: 8, title: "दशैँ पर्व बिदा" },
+          { d: 9, title: "दशैँ पर्व बिदा" },
+          { d: 10, title: "बर्षे सञ्चित बिदा", color: "blue" },
+          { d: 11, title: "बर्षे सञ्चित बिदा", color: "blue" },
+          { d: 12, title: "बर्षे सञ्चित बिदा", color: "blue" },
+          { d: 13, title: "बर्षे सञ्चित बिदा", color: "blue" },
+          { d: 14, title: "बर्षे सञ्चित बिदा", color: "blue" },
+          { d: 16, title: "बर्षे सञ्चित बिदा", color: "blue" },
+          { d: 17, title: "बर्षे सञ्चित बिदा", color: "blue" },
+          { d: 18, title: "बर्षे सञ्चित बिदा", color: "blue" },
+          { d: 19, title: "बर्षे सञ्चित बिदा", color: "blue" },
+          { d: 20, title: "बर्षे सञ्चित बिदा", color: "blue" },
+          { d: 22, title: "तिहार बिदा" },
+          { d: 23, title: "तिहार बिदा" },
+          { d: 24, title: "तिहार बिदा" },
+          { d: 25, title: "तिहार बिदा" },
+          { d: 26, title: "तिहार बिदा" },
+          { d: 27, title: "बर्षे सञ्चित बिदा", color: "blue" },
+          { d: 29, title: "छठ पर्व" },
+          { d: 30, title: "छठ पर्व समापन (प्रदेश)" }
+        ],
+        activities: [
+          { d: "आवश्यकता अनुसार", title: "नगरस्तरीय प्र.अ. बैठक" },
+          { d: "३०", title: "मासिक शिक्षक कर्मचारी बैठक" },
+          { d: "३० भित्र", title: "प्रथम त्रैमासिकको नतिजा" }
+        ],
+        civic: [
+          { d: "२०", title: "चाडपर्व पश्चात टोल विकास संस्थाद्वारा सरसफाइ तथा स्वास्थ्य सचेतना" }
+        ]
+      },
+      {
+        id: 7,
+        name: "मंसिर",
+        eng: "November / December 2026",
+        days: 29,
+        startDay: 2, // Tue
+        holidays: [],
+        activities: [
+          { d: "आवश्यकता अनुसार", title: "नगरस्तरीय प्र.अ. बैठक" },
+          { d: "२९", title: "मासिक शिक्षक कर्मचारी बैठक" },
+          { d: "२५ देखि पुष ३", title: "दोश्रो त्रैमासिक परीक्षा" }
+        ],
+        civic: [
+          { d: "१०", title: "स्थानीय तह राजस्व तथा घरजग्गा कर संकलन शिविर सञ्चालन" }
+        ],
+        syllabus: {
+          "कक्षा १०": { nep: "एकाइ १२, १३", eng: "Unit 12, 13", maths: "अध्याय ५", sci: "एकाइ १६, १३", soc: "एकाइ १०(अध्याय १-६), एकाइ ४(अध्याय १-७)" },
+          "कक्षा ९": { nep: "एकाइ १२, १३", eng: "Unit 12, 13", maths: "अध्याय ५, १४, १७", sci: "एकाइ १६, १३", soc: "एकाइ १०(अध्याय १-६), एकाइ ४(अध्याय १-७)" },
+          "कक्षा ८": { nep: "एकाइ १२, १३", eng: "Unit 12, 13", maths: "अध्याय ८, १२", sci: "एकाइ ५", soc: "इकाइ ३ (अध्याय १-७)" },
+          "कक्षा ७": { nep: "एकाइ १२, १३", eng: "Unit 12, 13", maths: "अध्याय ८, १२", sci: "एकाइ ५", soc: "इकाइ ३ (अध्याय १-७)" },
+          "कक्षा ६": { nep: "एकाइ १२, १३", eng: "Unit 12, 13", maths: "अध्याय ८, १२", sci: "एकाइ ५", soc: "इकाइ ३ (अध्याय १-७)" },
+          "कक्षा ५": { nep: "एकाइ १२, १३", eng: "Unit 12, 13", maths: "अध्याय ५.२, ६.२", sci: "एकाइ २.2, २.३, २.४", soc: "एकाइ ५.१, ५.२, ५.३" },
+          "कक्षा ४": { nep: "एकाइ १२, १३", eng: "Unit 12, 13", maths: "अध्याय २.२, २.४", sci: "एकाइ ६.१, ६.२, ६.३", soc: "एकाइ ३.१, ३.२, ३.३" }
+        }
+      },
+      {
+        id: 8,
+        name: "पुष",
+        eng: "December 2026 / January 2027",
+        days: 30,
+        startDay: 3, // Wed
+        holidays: [
+          { d: 9, title: "धान्य पूर्णिमा / उधौली पर्व" },
+          { d: 10, title: "क्रिसमस डे (Christmas Day)" },
+          { d: 15, title: "तमु ल्होसार" },
+          { d: 27, title: "राष्ट्रिय एकता दिवस" }
+        ],
+        activities: [
+          { d: "आवश्यकता अनुसार", title: "नगर स्तरीय मासिक प्र. अ. बैठक" },
+          { d: "१ गते देखि", title: "दोश्रो त्रैमासिक परीक्षा" },
+          { d: "मसान्त सम्म", title: "लेखा परीक्षण" },
+          { d: "२४", title: "मासिक शिक्षक कर्मचारी बैठक" },
+          { d: "दोश्रो हप्ता", title: "कक्षा १ देखि ५ सम्म हिसाब दौड" },
+          { d: "दोश्रो हप्ता", title: "कक्षा ६ देखि ८ सम्म हाजिरी जवाफ प्रतियोगिता" }
+        ],
+        civic: [
+          { d: "५", title: "सामुदायिक विद्यालयहरूको सामाजिक परीक्षण (Social Audit) सम्पन्न गर्ने" }
+        ],
+        examRoutine: [
+          { date: "पुष २२", subject: "नेपाली", classes: "कक्षा ४-१०", time: "१०:०० - १:००" },
+          { date: "पुष २३", subject: "अंग्रेजी (English)", classes: "कक्षा ४-१०", time: "१०:०० - १:००" },
+          { date: "पुष २४", subject: "गणित (Mathematics)", classes: "कक्षा ४-१०", time: "१०:०० - १:००" },
+          { date: "पुष २५", subject: "विज्ञान तथा प्रविधि", classes: "कक्षा ४-१०", time: "१०:०० - १:००" },
+          { date: "पुष २६", subject: "सामाजिक अध्ययन", classes: "कक्षा ४-१०", time: "१०:०० - १:००" }
+        ],
+        syllabus: {
+          "कक्षा १०": { nep: "एकाइ १४, १५", eng: "Unit 14, 15", maths: "अध्याय ९, १३.३, १३.४", sci: "एकाइ ६, ११", soc: "एकाइ २(अध्याय १-४)" },
+          "कक्षा ९": { nep: "एकाइ १४, १५", eng: "Unit 14, 15", maths: "अध्याय ११, १५", sci: "एकाइ ६, ११", soc: "एकाइ २ (अध्याय १-५)" },
+          "कक्षा ८": { nep: "एकाइ १४, १५", eng: "Unit 14, 15", maths: "अध्याय ९, १४", sci: "एकाइ ४", soc: "एकाइ ४ (अध्याय १-६)" },
+          "कक्षा ७": { nep: "एकाइ १४, १५", eng: "Unit 14, 15", maths: "अध्याय ९, १४", sci: "एकाइ ४", soc: "एकाइ ४ (अध्याय १-६)" },
+          "कक्षा ६": { nep: "एकाइ १४, १५", eng: "Unit 14, 15", maths: "अध्याय ९, १४", sci: "एकाइ ४", soc: "एकाइ ४ (अध्याय १-५)" },
+          "कक्षा ५": { nep: "एकाइ १४, १५", eng: "Unit 14, 15", maths: "अध्याय २.४", sci: "एकाइ ४.२, ४.३", soc: "एकाइ १.४, २.४, २.५" },
+          "कक्षा ४": { nep: "एकाइ १४, १५", eng: "Unit 14, 15 १३", maths: "अध्याय २.५", sci: "एकाइ ८.४, ८.५, २.४", soc: "एकाइ २.४, २.५, ३.४" }
+        }
+      },
+      {
+        id: 9,
+        name: "माघ",
+        eng: "January / February 2027",
+        days: 29,
+        startDay: 5, // Fri
+        holidays: [
+          { d: 1, title: "माघे सङ्क्रान्ति / माघी पर्व" },
+          { d: 16, title: "शहीद दिवस" },
+          { d: 24, title: "सोनाम ल्होसार" }
+        ],
+        activities: [
+          { d: "आवश्यकता अनुसार", title: "नगर स्तरीय मासिक प्र. अ. बैठक" },
+          { d: "१५", title: "दोश्रो त्रैमासिक नतिजा प्रकाशन" },
+          { d: "२७", title: "मासिक शिक्षक कर्मचारी बैठक" }
+        ],
+        civic: [
+          { d: "१६", title: "शहीद दिवसको अवसरमा नगरव्यापी सरसफाइ तथा प्रभातफेरी" }
+        ],
+        syllabus: {
+          "कक्षा १०": { nep: "एकाइ १६, १७", eng: "Unit 16, 17", maths: "अध्याय १२", sci: "एकाइ १७, १८", soc: "एकाइ ३ (अध्याय १-८)" },
+          "कक्षा ९": { nep: "एकाइ १६, १७", eng: "Unit 16, 17", maths: "अध्याय ६, ७, १८.१, १८.२, १८.३", sci: "एकाइ १२, १७", soc: "एकाइ ३ (अध्याय १-10)" },
+          "कक्षा ८": { nep: "एकाइ १६, १७", eng: "Unit 16, 16", maths: "अध्याय १५, १६, १९", sci: "एकाइ ७", soc: "एकाइ ५ (अध्याय १-७)" },
+          "कक्षा ७": { nep: "एकाइ १६, १७", eng: "Unit 16, 17", maths: "अध्याय १५, १६, १९", sci: "एकाइ ७", soc: "एकाइ ५ (अध्याय १-७)" },
+          "कक्षा ६": { nep: "एकाइ १५, १६", eng: "Unit 18, Revision", maths: "अध्याय १९, २०", sci: "एकाइ १०", soc: "एकाइ ३ (अध्याय १-८)" },
+          "कक्षा ५": { nep: "एकाइ १३, १४", eng: "Unit 16, 17", maths: "अध्याय २.५, ३.४", sci: "एकाइ ५.२, ६.२, ७.३", soc: "एकाइ ३.४, ३.५, ६.४" },
+          "कक्षा ४": { nep: "एकाइ १३, १४", eng: "Unit 16, Revision", maths: "अध्याय ३.४, ३.५", sci: "एकाइ ७.१, ७.२, ७.३", soc: "एकाइ ३.५, ५.४, ६.४" }
+        }
+      },
+      {
+        id: 10,
+        name: "फागुन",
+        eng: "February / March 2027",
+        days: 30,
+        startDay: 6, // Sat
+        holidays: [
+          { d: 7, title: "राष्ट्रिय प्रजातन्त्र दिवस" },
+          { d: 8, title: "सोहराइ पर्व" },
+          { d: 22, title: "महाशिवरात्रि" },
+          { d: 24, title: "अन्तर्राष्ट्रिय नारी दिवस" },
+          { d: 25, title: "ग्याल्पो ल्होसार" }
+        ],
+        activities: [
+          { d: "आवश्यकता अनुसार", title: "नगर स्तरीय मासिक प्र. अ. बैठक" },
+          { d: "१४ गते भित्र", title: "कक्षा ८ को IEMIS Update गरी Applications print गरी शिक्षा शाखामा बुझाउने" },
+          { d: "२१", title: "तेश्रो त्रैमासिक माग फारम नगरमा पेश गर्ने" },
+          { d: "१४ देखि २१", title: "SEE ल्याकत परीक्षा" },
+          { d: "मसान्त सम्म", title: "विज्ञान प्रदर्शनी-२०८३" },
+          { d: "२८ गते सम्म", title: "कक्षा ८ को आन्तरिक मार्क अनलाइन प्रविष्ट गर्ने" },
+          { d: "२८ गते भित्र", title: "मासिक शिक्षक कर्मचारी बैठक" },
+          { d: "मिति पछि तोकिने", title: "माध्यमिक योग्यता परीक्षा २०८३" }
+        ],
+        civic: [
+          { d: "२४", title: "अन्तर्राष्ट्रिय नारी दिवसमा महिला अधिकार तथा नेतृत्व विकास जनचेतना" }
+        ],
+        syllabus: {
+          "कक्षा १०": { nep: "एकाइ १७, Revision", eng: "Unit 18, Revision", maths: "अध्याय १४", sci: "एकाइ १९", soc: "एकाइ ८ (अध्याय १-९)" },
+          "कक्षा ९": { nep: "एकाइ १७, Revision", eng: "Unit 18, Revision", maths: "अध्याय १२, १६, १८.४", sci: "एकाइ १८, १९", soc: "एकाइ ८ (अध्याय १-६)" },
+          "कक्षा ८": { nep: "एकाइ १८, Revision", eng: "Unit 18, 19", maths: "अध्याय २०, २१", sci: "एकाइ १०", soc: "एकाइ ६ (अध्याय १-५)" },
+          "कक्षा ७": { nep: "एकाइ १८, Revision", eng: "Unit 18, 19", maths: "अध्याय २०, २१", sci: "एकाइ १०", soc: "एकाइ ६ (अध्याय १-५)" },
+          "कक्षा ६": { nep: "एकाइ १५, १६", eng: "Unit 18, Revision", maths: "अध्याय १९, २०", sci: "एकाइ १०", soc: "एकाइ ३ (अध्याय १-८)" },
+          "कक्षा ५": { nep: "एकाइ १५, Revision", eng: "Revision", maths: "अध्याय ३.५", sci: "एकाइ ८.३, ८.४, २.५", soc: "एकाइ ६.५, ७.४, ७.५" },
+          "कक्षा ४": { nep: "एकाइ १५", eng: "Revision", maths: "अध्याय ३.६", sci: "एकाइ २.६, ४.४, ४.५", soc: "एकाइ ७.४, ७.५, ७.६" }
+        }
+      },
+      {
+        id: 11,
+        name: "चैत",
+        eng: "March / April 2027",
+        days: 30,
+        startDay: 1, // Mon
+        holidays: [
+          { d: 7, title: "पहाडमा होली (वर्षे सञ्चित बिदा)", color: "red" },
+          { d: 8, title: "होली पूर्णिमा" }
+        ],
+        activities: [
+          { d: "आवश्यकता अनुसार", title: "नगर स्तरीय मासिक प्र. अ. बैठक" },
+          { d: "मिति पछि तोकिने", title: "सिकाइ उपलब्धि तथा आधारभूत शिक्षा उत्तीर्ण परीक्षा २०८३ (SEE परीक्षालाई मध्यनजर गर्दै सोहि अनुसार परीक्षा तालिका सार्वजनिक गरिनेछ)" },
+          { d: "मिति पछि तोकिने", title: "बाँकी कक्षाहरुको वार्षिक परीक्षा-२०८३ (SEE र कक्षा ८ को परीक्षालाई मध्यनजर गर्दै सोहि अनुसार तालिका सार्वजनिक गरिनेछ)" }
+        ],
+        civic: [
+          { d: "२०", title: "आगामी आर्थिक वर्षको लागि स्थानीय योजना तर्जुमा तथा टोल भेला आह्वान" }
+        ],
+        examRoutine: [
+          { date: "चैत १५", subject: "नेपाली", classes: "कक्षा १-९", time: "१०:०० - १:००" },
+          { date: "चैत १६", subject: "अंग्रेजी (English)", classes: "कक्षा १-९", time: "१०:०० - १:००" },
+          { date: "चैत १७", subject: "गणित (Mathematics)", classes: "कक्षा १-९", time: "१०:०० - १:००" },
+          { date: "चैत १८", subject: "विज्ञान तथा प्रविधि", classes: "कक्षा ४-९", time: "१०:०० - १:००" },
+          { date: "चैत १९", subject: "सामाजिक अध्ययन", classes: "कक्षा १-९", time: "१०:०० - १:००" }
+        ]
+      }
+    ];
+
+    // Application Global State
+    // Dynamically computes today's Bikram Sambat date (year 2083) from the real device date.
+    // Anchor: Baisakh 1, 2083 BS = Tuesday, April 14, 2026 AD (verified reference point).
+    function computeTodayBS() {
+      const BS_YEAR_START = new Date(2026, 3, 14); // April 14, 2026 = Baisakh 1, 2083
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      let dayOffset = Math.round((today - BS_YEAR_START) / 86400000);
+
+      // Clamp to the range covered by this calendar (Baisakh 1 – Chaitra 30, 2083)
+      const totalDaysInYear = nepaliMonths.reduce((sum, m) => sum + m.days, 0);
+      if (dayOffset < 0) dayOffset = 0;
+      if (dayOffset >= totalDaysInYear) dayOffset = totalDaysInYear - 1;
+
+      let monthIndex = 0;
+      let remaining = dayOffset;
+      for (let i = 0; i < nepaliMonths.length; i++) {
+        if (remaining < nepaliMonths[i].days) {
+          monthIndex = i;
+          break;
+        }
+        remaining -= nepaliMonths[i].days;
+        monthIndex = i;
+      }
+      return { monthIndex, day: remaining + 1 };
+    }
+
+    const TODAY_BS = computeTodayBS();
+    const TODAY_MONTH_INDEX = TODAY_BS.monthIndex;
+    const TODAY_DAY = TODAY_BS.day;
+
+    let currentMonthIndex = TODAY_MONTH_INDEX; // Default to today's month
+    let selectedGrade = "कक्षा १०";   // Selected Grade
+    let activeFilter = "all";          // Category filter
+    let isEditMode = false;            // Edit Mode state
+    let isAudioMuted = false;          // Sound Cue state
+    let userNotes = JSON.parse(localStorage.getItem("sunawarshi_user_notes") || "{}");
+    let selectedModalDay = null;
+
+    // Nepali Digits Helper
+    const nepaliDigits = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
+    function toNepaliNum(num) {
+      return num.toString().split('').map(ch => nepaliDigits[parseInt(ch)] || ch).join('');
+    }
+
+    // Audio Cue Synthesizer
+    function playAudioTone(freq = 600, type = 'sine', duration = 0.08) {
+      if (isAudioMuted) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch(e){}
+    }
+
+    // Toast Notification Banner
+    function showToast(msg, icon = 'fa-circle-check', colorClass = 'text-emerald-400') {
+      const toast = document.getElementById("toastNotification");
+      const msgEl = document.getElementById("toastMessage");
+      const iconEl = document.getElementById("toastIcon");
+      if(!toast) return;
+      msgEl.innerText = msg;
+      iconEl.className = `fa-solid ${icon} ${colorClass} text-lg`;
+      toast.classList.remove("translate-y-[-100px]", "opacity-0");
+      toast.classList.add("translate-y-0", "opacity-100");
+      setTimeout(() => {
+        toast.classList.remove("translate-y-0", "opacity-100");
+        toast.classList.add("translate-y-[-100px]", "opacity-0");
+      }, 2500);
+    }
+
+    // Initialize & Populate Dropdowns & Quick Tabs
+    function initHeaderControls() {
+      const select = document.getElementById("monthSelect");
+      const quickTabs = document.getElementById("monthQuickTabs");
+      select.innerHTML = "";
+      quickTabs.innerHTML = "";
+
+      nepaliMonths.forEach((m, idx) => {
+        const opt = document.createElement("option");
+        opt.value = idx;
+        opt.innerText = `${m.name} २०८३`;
+        if (idx === currentMonthIndex) opt.selected = true;
+        select.appendChild(opt);
+
+        const btn = document.createElement("button");
+        btn.onclick = () => jumpToSelectedMonth(idx);
+        btn.id = `quickTab-${idx}`;
+        btn.className = `py-1.5 px-2 text-center rounded-xl font-bold text-xs transition border ${
+          idx === currentMonthIndex 
+            ? "bg-[var(--primary)] text-white border-transparent shadow-sm" 
+            : "bg-[var(--cream-bg)] text-[var(--text-main)] border-[var(--border-color)] hover:border-[var(--primary)]"
+        }`;
+        btn.innerText = m.name;
+        quickTabs.appendChild(btn);
+      });
+
+      updateMonthHeader();
+    }
+
+    function updateMonthHeader() {
+      const m = nepaliMonths[currentMonthIndex];
+      document.getElementById("monthSelect").value = currentMonthIndex;
+      document.getElementById("currentEngMonth").innerText = m.eng;
+
+      nepaliMonths.forEach((_, idx) => {
+        const tab = document.getElementById(`quickTab-${idx}`);
+        if(tab) {
+          if(idx === currentMonthIndex) {
+            tab.className = "py-1.5 px-2 text-center rounded-xl font-bold text-xs transition border bg-[var(--primary)] text-white border-transparent shadow-sm";
+          } else {
+            tab.className = "py-1.5 px-2 text-center rounded-xl font-bold text-xs transition border bg-[var(--cream-bg)] text-[var(--text-main)] border-[var(--border-color)] hover:border-[var(--primary)]";
+          }
+        }
+      });
+    }
+
+    // Main Calendar Grid Render Engine
+    function renderCalendarGrid() {
+      const container = document.getElementById("calendarDaysGrid");
+      container.innerHTML = "";
+
+      const month = nepaliMonths[currentMonthIndex];
+      const totalDays = month.days;
+      const startDay = month.startDay;
+
+      for (let i = 0; i < startDay; i++) {
+        const blankCell = document.createElement("div");
+        blankCell.className = "bg-[var(--cream-bg)]/40 calendar-grid-cell opacity-40";
+        container.appendChild(blankCell);
+      }
+
+      for (let day = 1; day <= totalDays; day++) {
+        const dayOfWeek = (startDay + day - 1) % 7;
+        const isSaturday = (dayOfWeek === 6);
+        const isSunday = (dayOfWeek === 0);
+        const isWeeklyHoliday = (isSaturday || isSunday);
+        const isToday = (currentMonthIndex === TODAY_MONTH_INDEX && day === TODAY_DAY);
+
+        const hol = month.holidays ? month.holidays.find(h => h.d === day) : null;
+        const act = month.activities ? month.activities.find(a => parseInt(a.d) === day || a.d === day.toString()) : null;
+        const civic = month.civic ? month.civic.find(c => parseInt(c.d) === day || c.d === day.toString()) : null;
+        const exam = month.examRoutine ? month.examRoutine.find(e => parseInt(e.date.replace(/[^0-9]/g, '')) === day) : null;
+        
+        const key = `M${currentMonthIndex}_D${day}`;
+        const userNote = userNotes[key];
+
+        let showCell = true;
+        if (activeFilter === 'holiday' && !(isWeeklyHoliday || hol)) showCell = false;
+        if (activeFilter === 'activity' && !act) showCell = false;
+        if (activeFilter === 'exam' && !exam) showCell = false;
+        if (activeFilter === 'civic' && !civic) showCell = false;
+        if (activeFilter === 'my-notes' && !userNote) showCell = false;
+
+        const cell = document.createElement("div");
+        cell.onclick = () => openDayModal(day, hol, act, civic, exam, userNote);
+        
+        let borderBgClass = "bg-[var(--card-bg)] hover:bg-[var(--primary-light)]/40";
+        if (isToday) {
+          borderBgClass = "bg-amber-50 dark:bg-amber-950/40 ring-2 ring-amber-500 shadow-md";
+        }
+
+        cell.className = `calendar-grid-cell p-1.5 sm:p-2 border-b border-r border-[var(--border-color)] flex flex-col justify-between cursor-pointer relative overflow-hidden ${borderBgClass} ${!showCell ? 'opacity-25' : ''}`;
+
+        let numColor = "text-[var(--text-main)]";
+        if (hol && hol.color === 'green') {
+          numColor = "text-emerald-600 dark:text-emerald-400 font-extrabold";
+        } else if (hol && hol.color === 'blue') {
+          numColor = "text-blue-600 dark:text-blue-400 font-extrabold";
+        } else if (hol && hol.color === 'gray') {
+          numColor = "text-slate-500 dark:text-slate-400 font-extrabold";
+        } else if (isWeeklyHoliday || hol) {
+          numColor = "text-red-600 dark:text-red-400 font-extrabold";
+        }
+
+        let dayHeaderHtml = `
+          <div class="flex items-center justify-between">
+            <span class="text-base sm:text-xl font-extrabold ${numColor}">
+              ${toNepaliNum(day)}
+            </span>
+            ${isToday ? '<span class="text-[9px] bg-amber-500 text-slate-900 font-black px-1.5 py-0.5 rounded-full uppercase shadow">आज</span>' : ''}
+          </div>
+        `;
+
+        let badgesHtml = '<div class="space-y-1 mt-1 font-medium text-[10px] sm:text-xs leading-tight">';
+        
+        if (hol) {
+          let holColor = 'bg-red-100 text-red-800 dark:bg-red-950 dark:text-red-300 border-red-500';
+          if (hol.color === 'green') holColor = 'bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 border-emerald-500';
+          if (hol.color === 'blue') holColor = 'bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300 border-blue-500';
+          if (hol.color === 'gray') holColor = 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border-slate-400';
+          badgesHtml += `<div class="${holColor} p-1 rounded-md truncate font-semibold border-l-2" title="${hol.title}">
+            <i class="fa-solid fa-flag text-[9px] mr-0.5"></i> ${hol.title}
+          </div>`;
+        } else if (isWeeklyHoliday) {
+          badgesHtml += `<div class="text-red-500 dark:text-red-400 font-bold text-[10px] hidden sm:block">${isSaturday ? 'शनिबार बिदा' : 'आइतबार बिदा'}</div>`;
+        }
+
+        if (act) {
+          badgesHtml += `<div class="bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 p-1 rounded-md truncate font-semibold border-l-2 border-emerald-500" title="${act.title}">
+            <i class="fa-solid fa-person-running text-[9px] mr-0.5"></i> ${act.title}
+          </div>`;
+        }
+
+        if (civic) {
+          badgesHtml += `<div class="bg-purple-100 text-purple-900 dark:bg-purple-950 dark:text-purple-300 p-1 rounded-md truncate font-bold border-l-2 border-purple-500" title="${civic.title}">
+            <i class="fa-solid fa-handshake-angle text-[9px] mr-0.5"></i> ${civic.title}
+          </div>`;
+        }
+
+        if (exam) {
+          badgesHtml += `<div class="bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300 p-1 rounded-md truncate font-bold border-l-2 border-amber-500" title="${exam.subject}">
+            <i class="fa-solid fa-pen text-[9px] mr-0.5"></i> ${exam.subject}
+          </div>`;
+        }
+
+        if (userNote) {
+          badgesHtml += `<div class="bg-slate-200 text-slate-900 dark:bg-slate-700 dark:text-slate-200 p-1 rounded-md truncate border-l-2 border-slate-500" title="${userNote}">
+            <i class="fa-solid fa-sticky-note text-[9px] mr-0.5"></i> ${userNote}
+          </div>`;
+        }
+
+        badgesHtml += '</div>';
+
+        cell.innerHTML = dayHeaderHtml + badgesHtml;
+        container.appendChild(cell);
+      }
+    }
+
+    // Render Lists for Holidays, Activities, Civic Duties & Syllabus
+    function renderLists() {
+      const month = nepaliMonths[currentMonthIndex];
+
+      // 1. Holidays List
+      const holList = document.getElementById("holidayList");
+      document.getElementById("holidaySectionTitle").innerText = `${month.name} महिनाका सार्वजनिक तथा स्थानीय बिदाहरू`;
+      
+      if (!month.holidays || month.holidays.length === 0) {
+        holList.innerHTML = `<p class="text-xs text-[var(--text-muted)] italic">यस महिनामा सार्वजनिक बिदा तालिकामा उल्लेख गरिएको छैन।</p>`;
+      } else {
+        holList.innerHTML = month.holidays.map((h, i) => {
+          let badgeColor = 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300';
+          let titleColor = 'text-[var(--text-main)]';
+          if (h.color === 'green') {
+            badgeColor = 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300';
+            titleColor = 'text-emerald-700 dark:text-emerald-400';
+          } else if (h.color === 'blue') {
+            badgeColor = 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300';
+            titleColor = 'text-blue-700 dark:text-blue-400';
+          } else if (h.color === 'gray') {
+            badgeColor = 'bg-slate-200 text-slate-600 dark:bg-slate-700 dark:text-slate-300';
+            titleColor = 'text-slate-600 dark:text-slate-300';
+          }
+          return `
+          <div class="flex items-center justify-between p-2.5 rounded-2xl bg-[var(--cream-bg)] border border-[var(--border-color)]">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-xl ${badgeColor} flex items-center justify-center font-extrabold text-xs shrink-0">
+                ${toNepaliNum(h.d)}
+              </span>
+              <span class="text-xs sm:text-sm font-bold ${titleColor}">${h.title}</span>
+            </div>
+            <button onclick="deleteItem('holiday', ${i})" class="edit-only hidden text-red-500 hover:text-red-700 text-xs px-2 py-1">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `;
+        }).join('');
+      }
+
+      // 2. Activities List
+      const actList = document.getElementById("activityList");
+      document.getElementById("activitySectionTitle").innerText = `${month.name} महिनाका शैक्षणिक तथा अतिरिक्त गतिविधिहरू`;
+      
+      if (!month.activities || month.activities.length === 0) {
+        actList.innerHTML = `<p class="text-xs text-[var(--text-muted)] italic">यस महिनामा कुनै विशेष अतिरिक्त क्रियाकलाप तोकिएको छैन।</p>`;
+      } else {
+        actList.innerHTML = month.activities.map((a, i) => `
+          <div class="flex items-center justify-between p-2.5 rounded-2xl bg-[var(--cream-bg)] border border-[var(--border-color)]">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-1 rounded-xl bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300 font-extrabold text-xs shrink-0">
+                ${typeof a.d === 'number' ? toNepaliNum(a.d) + ' गते' : a.d}
+              </span>
+              <span class="text-xs sm:text-sm font-bold text-[var(--text-main)]">${a.title}</span>
+            </div>
+            <button onclick="deleteItem('activity', ${i})" class="edit-only hidden text-red-500 hover:text-red-700 text-xs px-2 py-1">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+
+      // 3. Civic Duties List
+      const civicList = document.getElementById("civicList");
+      document.getElementById("civicSectionTitle").innerText = `${month.name} महिनाका महत्त्वपूर्ण नागरिक कर्तव्य तथा कर संकलन कार्यहरू`;
+      
+      if (!month.civic || month.civic.length === 0) {
+        civicList.innerHTML = `<p class="text-xs text-[var(--text-muted)] italic">यस महिनामा विशेष नागरिक कर्तव्य वा कर संकलन कार्यक्रम तोकिएको छैन।</p>`;
+      } else {
+        civicList.innerHTML = month.civic.map((c, i) => `
+          <div class="flex items-center justify-between p-2.5 rounded-2xl bg-[var(--cream-bg)] border border-[var(--border-color)]">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2 py-1 rounded-xl bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300 font-extrabold text-xs shrink-0">
+                ${typeof c.d === 'number' ? toNepaliNum(c.d) + ' गते' : c.d}
+              </span>
+              <span class="text-xs sm:text-sm font-bold text-[var(--text-main)]">${c.title}</span>
+            </div>
+            <button onclick="deleteItem('civic', ${i})" class="edit-only hidden text-red-500 hover:text-red-700 text-xs px-2 py-1">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        `).join('');
+      }
+
+      // 4. Exam Routine Table
+      const examSec = document.getElementById("examSection");
+      const examBody = document.getElementById("examBody");
+
+      if (month.examRoutine && month.examRoutine.length > 0) {
+        examSec.classList.remove("hidden");
+        document.getElementById("examSectionTitle").innerText = `${month.name} महिनाको एकीकृत परीक्षा तालिका`;
+        
+        let tableHtml = `
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead>
+              <tr class="bg-[var(--cream-bg)] text-[var(--primary)] border-b border-[var(--border-color)] font-extrabold">
+                <th class="p-2.5">मिति</th>
+                <th class="p-2.5">विषय (Subject)</th>
+                <th class="p-2.5">कक्षा (Classes)</th>
+                <th class="p-2.5">समय (Time)</th>
+                <th class="p-2.5 edit-only hidden">कार्य</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border-color)]">
+        `;
+
+        tableHtml += month.examRoutine.map((ex, i) => `
+          <tr class="hover:bg-[var(--primary-light)]/20 transition">
+            <td class="p-2.5 font-bold text-[var(--primary)]">${ex.date}</td>
+            <td class="p-2.5 font-bold text-[var(--text-main)]">${ex.subject}</td>
+            <td class="p-2.5 text-[var(--text-muted)]">${ex.classes}</td>
+            <td class="p-2.5 text-[var(--text-muted)]">${ex.time}</td>
+            <td class="p-2.5 edit-only hidden">
+              <button onclick="deleteExamRow(${i})" class="text-red-500 hover:text-red-700 text-xs"><i class="fa-solid fa-trash"></i></button>
+            </td>
+          </tr>
+        `).join('');
+
+        tableHtml += `</tbody></table>`;
+        examBody.innerHTML = tableHtml;
+      } else {
+        examSec.classList.add("hidden");
+      }
+
+      renderSyllabusSection();
+      applyEditModeUI();
+    }
+
+    // Render Syllabus Table and Grade Tabs
+    function renderSyllabusSection() {
+      const month = nepaliMonths[currentMonthIndex];
+      const tabsContainer = document.getElementById("gradeTabs");
+      const bodyContainer = document.getElementById("syllabusBody");
+
+      const grades = ["कक्षा ४", "कक्षा ५", "कक्षा ६", "कक्षा ७", "कक्षा ८", "कक्षा ९", "कक्षा १०"];
+
+      tabsContainer.innerHTML = grades.map(g => `
+        <button onclick="selectGrade('${g}')" class="px-2.5 py-1 rounded-xl transition ${
+          g === selectedGrade 
+            ? 'bg-indigo-600 text-white shadow-sm' 
+            : 'bg-white/60 dark:bg-slate-800 text-[var(--text-muted)] hover:bg-indigo-100'
+        }">${g}</button>
+      `).join('');
+
+      document.getElementById("syllabusSectionTitle").innerText = `${month.name} महिनाको पाठ्यक्रम योजना - ${selectedGrade}`;
+
+      if (!month.syllabus || !month.syllabus[selectedGrade]) {
+        bodyContainer.innerHTML = `<p class="text-xs text-[var(--text-muted)] italic p-2">यस महिनाका लागि पाठ्यक्रम योजना समावेश गरिएको छैन।</p>`;
+        return;
+      }
+
+      const syl = month.syllabus[selectedGrade];
+      bodyContainer.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs sm:text-sm">
+          <div class="p-3 bg-[var(--cream-bg)] rounded-2xl border border-[var(--border-color)]">
+            <span class="text-xs font-bold text-red-600 dark:text-red-400 block mb-1"><i class="fa-solid fa-book"></i> नेपाली</span>
+            <span class="font-extrabold text-[var(--text-main)]">${syl.nep || '-'}</span>
+          </div>
+          <div class="p-3 bg-[var(--cream-bg)] rounded-2xl border border-[var(--border-color)]">
+            <span class="text-xs font-bold text-blue-600 dark:text-blue-400 block mb-1"><i class="fa-solid fa-language"></i> English</span>
+            <span class="font-extrabold text-[var(--text-main)]">${syl.eng || '-'}</span>
+          </div>
+          <div class="p-3 bg-[var(--cream-bg)] rounded-2xl border border-[var(--border-color)]">
+            <span class="text-xs font-bold text-amber-600 dark:text-amber-400 block mb-1"><i class="fa-solid fa-calculator"></i> गणित</span>
+            <span class="font-extrabold text-[var(--text-main)]">${syl.maths || '-'}</span>
+          </div>
+          <div class="p-3 bg-[var(--cream-bg)] rounded-2xl border border-[var(--border-color)]">
+            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400 block mb-1"><i class="fa-solid fa-flask"></i> विज्ञान तथा प्रविधि</span>
+            <span class="font-extrabold text-[var(--text-main)]">${syl.sci || '-'}</span>
+          </div>
+          <div class="p-3 bg-[var(--cream-bg)] rounded-2xl border border-[var(--border-color)]">
+            <span class="text-xs font-bold text-purple-600 dark:text-purple-400 block mb-1"><i class="fa-solid fa-globe"></i> सामाजिक अध्ययन</span>
+            <span class="font-extrabold text-[var(--text-main)]">${syl.soc || '-'}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    // Navigation Functions
+    function changeMonth(dir) {
+      playAudioTone(800, 'sine', 0.05);
+      currentMonthIndex = (currentMonthIndex + dir + 12) % 12;
+      updateMonthHeader();
+      renderCalendarGrid();
+      renderLists();
+    }
+
+    function jumpToSelectedMonth(idx) {
+      playAudioTone(800, 'sine', 0.05);
+      currentMonthIndex = parseInt(idx);
+      updateMonthHeader();
+      renderCalendarGrid();
+      renderLists();
+    }
+
+    function jumpToToday() {
+      playAudioTone(700, 'sine', 0.1);
+      currentMonthIndex = TODAY_MONTH_INDEX;
+      updateMonthHeader();
+      renderCalendarGrid();
+      renderLists();
+
+      showToast(`आजको मिति (${nepaliMonths[TODAY_MONTH_INDEX].name} ${toNepaliNum(TODAY_DAY)}, २०८३) मा लगियो`, "fa-calendar-check", "text-emerald-400");
+    }
+
+    function setFilter(filter) {
+      playAudioTone(900, 'sine', 0.05);
+      activeFilter = filter;
+      document.querySelectorAll('.filter-pills button').forEach(b => {
+        b.className = "px-3 py-1.5 rounded-xl border border-[var(--border-color)] bg-[var(--card-bg)] text-[var(--text-main)] shrink-0 transition hover:bg-slate-100 dark:hover:bg-slate-800";
+      });
+      const activeBtn = document.getElementById(`filter-${filter}`);
+      if (activeBtn) {
+        activeBtn.className = "px-3 py-1.5 rounded-xl border border-transparent bg-[var(--primary)] text-white shrink-0 transition shadow-sm font-bold";
+      }
+      renderCalendarGrid();
+    }
+
+    function selectGrade(g) {
+      playAudioTone(800, 'sine', 0.05);
+      selectedGrade = g;
+      renderSyllabusSection();
+    }
+
+    function scrollToSyllabus() {
+      playAudioTone(600, 'sine', 0.05);
+      document.getElementById('syllabusSection').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Day Modal Handlers
+    function openDayModal(day, hol, act, civic, exam, userNote) {
+      playAudioTone(1000, 'sine', 0.06);
+      selectedModalDay = day;
+      const month = nepaliMonths[currentMonthIndex];
+      const modal = document.getElementById("dayModal");
+      const modalContent = document.getElementById("modalContent");
+      const noteInput = document.getElementById("userNoteInput");
+
+      const key = `M${currentMonthIndex}_D${day}`;
+      noteInput.value = userNotes[key] || "";
+
+      let html = `
+        <div class="flex items-center gap-3 border-b border-[var(--border-color)] pb-3 mb-4">
+          <div class="w-12 h-12 rounded-2xl bg-[var(--primary)] text-white flex flex-col items-center justify-center font-black shadow-md">
+            <span class="text-xs uppercase leading-none opacity-80">${month.name}</span>
+            <span class="text-lg leading-tight">${toNepaliNum(day)}</span>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-black text-[var(--primary)]">
+              २०८३ ${month.name} ${toNepaliNum(day)} गते
+            </h3>
+            <p class="text-xs text-[var(--text-muted)] font-semibold">${month.eng}</p>
+          </div>
+        </div>
+
+        <div class="space-y-3 text-xs sm:text-sm">
+      `;
+
+      if (hol) {
+        let holModalColor = 'bg-red-100 text-red-900 dark:bg-red-950 dark:text-red-200 border-red-500';
+        let holIconColor = 'text-red-600';
+        let holLabel = 'सार्वजनिक बिदा';
+        if (hol.color === 'green') {
+          holModalColor = 'bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200 border-emerald-500';
+          holIconColor = 'text-emerald-600';
+          holLabel = 'स्थानीय बिदा';
+        } else if (hol.color === 'blue') {
+          holModalColor = 'bg-blue-100 text-blue-900 dark:bg-blue-950 dark:text-blue-200 border-blue-500';
+          holIconColor = 'text-blue-600';
+          holLabel = 'बर्षे बिदा';
+        } else if (hol.color === 'gray') {
+          holModalColor = 'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 border-slate-400';
+          holIconColor = 'text-slate-500';
+          holLabel = 'सामुदायिक/सीमित बिदा';
+        }
+        html += `
+          <div class="p-3 rounded-2xl ${holModalColor} border-l-4 font-bold flex items-center gap-2">
+            <i class="fa-solid fa-umbrella-beach ${holIconColor}"></i> ${hol.title} (${holLabel})
+          </div>
+        `;
+      }
+
+      if (act) {
+        html += `
+          <div class="p-3 rounded-2xl bg-emerald-100 text-emerald-900 dark:bg-emerald-950 dark:text-emerald-200 border-l-4 border-emerald-500 font-bold flex items-center gap-2">
+            <i class="fa-solid fa-person-running text-emerald-600"></i> ${act.title}
+          </div>
+        `;
+      }
+
+      if (civic) {
+        html += `
+          <div class="p-3 rounded-2xl bg-purple-100 text-purple-900 dark:bg-purple-950 dark:text-purple-200 border-l-4 border-purple-500 font-bold flex items-center gap-2">
+            <i class="fa-solid fa-handshake-angle text-purple-600"></i> ${civic.title} (महत्त्वपूर्ण नागरिक कर्तव्य/कर)
+          </div>
+        `;
+      }
+
+      if (exam) {
+        html += `
+          <div class="p-3 rounded-2xl bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-200 border-l-4 border-amber-500 font-bold space-y-1">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-file-pen text-amber-600"></i> परीक्षा विषय: ${exam.subject}
+            </div>
+            <div class="text-xs font-medium text-amber-800 dark:text-amber-300">
+              कक्षा: ${exam.classes} | समय: ${exam.time}
+            </div>
+          </div>
+        `;
+      }
+
+      if (!hol && !act && !civic && !exam) {
+        html += `
+          <div class="p-3 rounded-2xl bg-[var(--cream-bg)] text-[var(--text-muted)] border border-[var(--border-color)]">
+            <i class="fa-solid fa-calendar-day text-emerald-500"></i> यस दिन नियमित पठनपाठन सञ्चालन हुनेछ।
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+      modalContent.innerHTML = html;
+      modal.classList.remove("hidden");
+    }
+
+    function closeDayModal() {
+      playAudioTone(500, 'sine', 0.05);
+      document.getElementById("dayModal").classList.add("hidden");
+    }
+
+    function saveDayUserNote() {
+      if (!selectedModalDay) return;
+      const key = `M${currentMonthIndex}_D${selectedModalDay}`;
+      const val = document.getElementById("userNoteInput").value.trim();
+
+      if (val) {
+        userNotes[key] = val;
+      } else {
+        delete userNotes[key];
+      }
+
+      localStorage.setItem("sunawarshi_user_notes", JSON.stringify(userNotes));
+      playAudioTone(900, 'sine', 0.1);
+      showToast("टिपोट सफलतापूर्वक सेभ भयो!");
+      renderCalendarGrid();
+      closeDayModal();
+    }
+
+    function clearDayUserNote() {
+      document.getElementById("userNoteInput").value = "";
+      saveDayUserNote();
+    }
+
+    // Edit Mode Toggle
+    function toggleEditMode() {
+      playAudioTone(800, 'sine', 0.08);
+      isEditMode = !isEditMode;
+      const label = document.getElementById("editModeLabel");
+      const btn = document.getElementById("editModeBtn");
+
+      if (isEditMode) {
+        label.innerText = "सम्पादन मोड: खुला";
+        btn.classList.add("bg-amber-400", "text-brand-dark");
+        showToast("सम्पादन मोड अन भयो।");
+      } else {
+        label.innerText = "सम्पादन मोड: बन्द";
+        btn.classList.remove("bg-amber-400", "text-brand-dark");
+        showToast("सम्पादन मोड बन्द भयो।");
+      }
+
+      applyEditModeUI();
+    }
+
+    function applyEditModeUI() {
+      document.querySelectorAll('.edit-only').forEach(el => {
+        if (isEditMode) el.classList.remove('hidden');
+        else el.classList.add('hidden');
+      });
+    }
+
+    function addNewItem(type) {
+      const title = prompt(type === 'holiday' ? "बिदाको नाम लेख्नुहोस्:" : type === 'civic' ? "नागरिक कर्तव्य वा करसम्बन्धी कार्य लेख्नुहोस्:" : "गतिविधिको विवरण लेख्नुहोस्:");
+      if (!title) return;
+      const dayStr = prompt("गते (अङ्क) लेख्नुहोस् (जस्तै: १५):");
+      if (!dayStr) return;
+
+      const month = nepaliMonths[currentMonthIndex];
+      const d = parseInt(dayStr) || dayStr;
+
+      if (type === 'holiday') {
+        if (!month.holidays) month.holidays = [];
+        month.holidays.push({ d, title });
+      } else if (type === 'civic') {
+        if (!month.civic) month.civic = [];
+        month.civic.push({ d, title });
+      } else {
+        if (!month.activities) month.activities = [];
+        month.activities.push({ d, title });
+      }
+
+      playAudioTone(950, 'sine', 0.1);
+      renderCalendarGrid();
+      renderLists();
+      showToast("नयाँ प्रविष्टि थपियो!");
+    }
+
+    function deleteItem(type, index) {
+      if (!confirm("के तपाईं यसलाई हटाउन पक्का हुनुहुन्छ?")) return;
+      const month = nepaliMonths[currentMonthIndex];
+      if (type === 'holiday') month.holidays.splice(index, 1);
+      else if (type === 'civic') month.civic.splice(index, 1);
+      else month.activities.splice(index, 1);
+
+      playAudioTone(400, 'sine', 0.1);
+      renderCalendarGrid();
+      renderLists();
+      showToast("प्रविष्टि हटाइयो");
+    }
+
+    function addNewExamRow() {
+      const subject = prompt("विषयको नाम:");
+      if (!subject) return;
+      const date = prompt("परीक्षा मिति (जस्तै: असार १५):");
+      const classes = prompt("कक्षा (जस्तै: कक्षा ४-१०):") || "कक्षा ४-१०";
+      const time = prompt("समय (जस्तै: १०:०० - १:००):") || "१०:०० - १:००";
+
+      const month = nepaliMonths[currentMonthIndex];
+      if (!month.examRoutine) month.examRoutine = [];
+      month.examRoutine.push({ date, subject, classes, time });
+
+      renderCalendarGrid();
+      renderLists();
+      showToast("परीक्षा विषय थपियो!");
+    }
+
+    function deleteExamRow(index) {
+      if (!confirm("यो परीक्षा विवरण हटाउने?")) return;
+      nepaliMonths[currentMonthIndex].examRoutine.splice(index, 1);
+      renderCalendarGrid();
+      renderLists();
+      showToast("परीक्षा विषय हटाइयो");
+    }
+
+    function openNoticesModal() {
+      playAudioTone(800, 'sine', 0.05);
+      document.getElementById("noticesModal").classList.remove("hidden");
+    }
+    function closeNoticesModal() {
+      document.getElementById("noticesModal").classList.add("hidden");
+    }
+
+    function openSearchModal() {
+      playAudioTone(850, 'sine', 0.05);
+      document.getElementById("searchModal").classList.remove("hidden");
+      document.getElementById("searchInput").focus();
+    }
+    function closeSearchModal() {
+      document.getElementById("searchModal").classList.add("hidden");
+    }
+
+    function handleSearch(query) {
+      const resultsDiv = document.getElementById("searchResults");
+      const q = query.trim().toLowerCase();
+      if (!q) {
+        resultsDiv.innerHTML = `<p class="text-xs text-[var(--text-muted)] text-center py-6">खोज्नका लागि कुनै शब्द टाइप गर्नुहोस्...</p>`;
+        return;
+      }
+
+      let matches = [];
+
+      nepaliMonths.forEach((m) => {
+        if (m.holidays) {
+          m.holidays.forEach(h => {
+            if (h.title.toLowerCase().includes(q)) {
+              matches.push({ type: 'बिदा', title: h.title, month: m.name, monthIdx: m.id, day: h.d });
+            }
+          });
+        }
+        if (m.activities) {
+          m.activities.forEach(a => {
+            if (a.title.toLowerCase().includes(q)) {
+              matches.push({ type: 'गतिविधि', title: a.title, month: m.name, monthIdx: m.id, day: a.d });
+            }
+          });
+        }
+        if (m.civic) {
+          m.civic.forEach(c => {
+            if (c.title.toLowerCase().includes(q)) {
+              matches.push({ type: 'नागरिक कर्तव्य', title: c.title, month: m.name, monthIdx: m.id, day: c.d });
+            }
+          });
+        }
+        if (m.syllabus) {
+          Object.keys(m.syllabus).forEach(g => {
+            const syl = m.syllabus[g];
+            Object.values(syl).forEach(val => {
+              if (val.toLowerCase().includes(q)) {
+                matches.push({ type: `पाठ्यक्रम (${g})`, title: val, month: m.name, monthIdx: m.id, day: null });
+              }
+            });
+          });
+        }
+      });
+
+      Object.keys(userNotes).forEach(key => {
+        const val = userNotes[key];
+        if (val.toLowerCase().includes(q)) {
+          const matchKey = key.match(/M(\d+)_D(\d+)/);
+          if (matchKey) {
+            const mIdx = parseInt(matchKey[1]);
+            const dNum = parseInt(matchKey[2]);
+            matches.push({ type: 'मेरो टिपोट', title: val, month: nepaliMonths[mIdx].name, monthIdx: mIdx, day: dNum });
+          }
+        }
+      });
+
+      if (matches.length === 0) {
+        resultsDiv.innerHTML = `<p class="text-xs text-red-500 text-center py-6">" ${query} " संग सम्बन्धित कुनै विवरण भेटिएन।</p>`;
+        return;
+      }
+
+      resultsDiv.innerHTML = matches.map(m => `
+        <div onclick="jumpToSearchResult(${m.monthIdx}, ${m.day || 1})" class="p-3 bg-[var(--cream-bg)] hover:bg-[var(--primary-light)]/40 rounded-2xl border border-[var(--border-color)] cursor-pointer transition flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-[var(--primary)] text-white uppercase">${m.type}</span>
+            <p class="text-xs sm:text-sm font-bold text-[var(--text-main)] mt-1">${m.title}</p>
+          </div>
+          <span class="text-xs font-black text-[var(--primary)] shrink-0">${m.month} ${m.day ? toNepaliNum(m.day) + ' गते' : ''}</span>
+        </div>
+      `).join('');
+    }
+
+    function jumpToSearchResult(monthIdx, day) {
+      closeSearchModal();
+      jumpToSelectedMonth(monthIdx);
+      if (day) {
+        const month = nepaliMonths[monthIdx];
+        const hol = month.holidays ? month.holidays.find(h => h.d === day) : null;
+        const act = month.activities ? month.activities.find(a => parseInt(a.d) === day) : null;
+        const civic = month.civic ? month.civic.find(c => parseInt(c.d) === day) : null;
+        const exam = month.examRoutine ? month.examRoutine.find(e => parseInt(e.date.replace(/[^0-9]/g, '')) === day) : null;
+        const userNote = userNotes[`M${monthIdx}_D${day}`];
+        openDayModal(day, hol, act, civic, exam, userNote);
+      }
+    }
+
+    function openBackupModal() {
+      playAudioTone(800, 'sine', 0.05);
+      document.getElementById("backupModal").classList.remove("hidden");
+    }
+    function closeBackupModal() {
+      document.getElementById("backupModal").classList.add("hidden");
+    }
+
+    function exportUserData() {
+      const data = {
+        months: nepaliMonths,
+        notes: userNotes,
+        exportDate: new Date().toISOString()
+      };
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(data, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `Sunawarshi_Calendar_Backup_2083.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showToast("डाटा ब्याकअप फाइल डाउनलोड भयो!");
+    }
+
+    function importUserData(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported.months) nepaliMonths = imported.months;
+          if (imported.notes) {
+            userNotes = imported.notes;
+            localStorage.setItem("sunawarshi_user_notes", JSON.stringify(userNotes));
+          }
+          renderCalendarGrid();
+          renderLists();
+          closeBackupModal();
+          showToast("डाटा सफलतापूर्वक रिस्टोर भयो!");
+        } catch (err) {
+          alert("अमान्य फाइल ढाँचा। कृपया वैध JSON ब्याकअप फाइल प्रयोग गर्नुहोस्।");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function toggleAudioCue() {
+      isAudioMuted = !isAudioMuted;
+      const icon = document.getElementById("soundIcon");
+      if (isAudioMuted) {
+        icon.className = "fa-solid fa-volume-xmark text-base text-red-300";
+        showToast("ध्वनि बन्द गरियो");
+      } else {
+        icon.className = "fa-solid fa-volume-high text-base text-amber-300";
+        playAudioTone(900, 'sine', 0.1);
+        showToast("ध्वनि सुचारु गरियो");
+      }
+    }
+
+    function toggleDarkMode() {
+      playAudioTone(750, 'sine', 0.05);
+      document.body.classList.toggle("dark-mode");
+      const isDark = document.body.classList.contains("dark-mode");
+      document.getElementById("darkModeIcon").className = isDark ? "fa-solid fa-sun text-base text-amber-300" : "fa-solid fa-moon text-base text-amber-300";
+    }
+
+    window.onload = function() {
+      initHeaderControls();
+      renderCalendarGrid();
+      renderLists();
+    };
+
+    // PWA: Register Service Worker for offline support & installability
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => {
+            console.log('Service worker registered:', reg.scope);
+          })
+          .catch(err => {
+            console.warn('Service worker registration failed:', err);
+          });
+      });
+    }
+
+    // PWA: Capture and expose the install prompt so an in-app "Install App" button can trigger it
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const installBtn = document.getElementById('installAppBtn');
+      if (installBtn) {
+        installBtn.classList.remove('hidden');
+        installBtn.classList.add('flex');
+      }
+    });
+
+    window.triggerAppInstall = async function() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+      const installBtn = document.getElementById('installAppBtn');
+      if (installBtn) {
+        installBtn.classList.add('hidden');
+        installBtn.classList.remove('flex');
+      }
+    };
+
+    window.addEventListener('appinstalled', () => {
+      const installBtn = document.getElementById('installAppBtn');
+      if (installBtn) {
+        installBtn.classList.add('hidden');
+        installBtn.classList.remove('flex');
+      }
+      if (typeof showToast === 'function') showToast('एप सफलतापूर्वक इन्स्टल भयो', 'fa-circle-check', 'text-emerald-400');
+    });
+  </script>
+</body>
+</html>
